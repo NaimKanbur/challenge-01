@@ -1,0 +1,5 @@
+Prediction 0 (NORMAL) -> LED: GREEN, Confidence: 1.00, Latency: 49.6 ms
+Prediction 1 (ANOMALY) -> LED: RED, Confidence: 1.00, Latency: 45.7 ms
+Prediction 1 (ANOMALY) -> LED: RED, Confidence: 1.00, Latency: 45.4 ms
+Prediction 1 (ANOMALY) -> LED: RED, Confidence: 0.97, Latency: 45.8 ms
+Prediction 0 (NORMAL) -> LED: GREEN, Confidence: 1.00, Latency: 47.4 ms
