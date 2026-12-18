@@ -17,7 +17,7 @@ Projede **hiçbir harici donanım (USB kamera, mikrofon, breadboard vb.) kullan�
 - **Durum Göstergesi:** Kart üstü fiziksel **GREEN** (Normal) ve **RED** (Anomali) kullanıcı LED'leri (`/sys/class/leds/GREEN`, `/sys/class/leds/RED`)
 - **Hibrit Veri Akışı:** Linux IIO üzerinden canlı HDC2010 verisi okunabilmekte, IMU tarafı ise simülasyon arayüzü (`IMUSim`) ile desteklenmektedir.
 
-*(Not: Düzenek fotoğrafı `docs/duzenek.jpg` olarak teslim öncesi eklenecektir.)*
+*(Not: Geliştirme, test ve ölçüm süreçlerinin tamamı uzaktan erişimli T3-GEM-01 kartı üzerinde SSH bağlantısı ile gerçekleştirildiği için fiziksel düzenek fotoğrafı bulunmamaktadır. Kartın yerleşik sensör ve LED arayüzlerinin canlı doğrulaması aşağıdaki demo videosunda gösterilmiştir.)*
 
 ## Kurulum ve çalıştırma
 
@@ -45,43 +45,43 @@ sudo python3 olcum/calistir.py --takim gozupeks
 ## Model
 
 - **Mimari:** StandardScaler + MLPClassifier (32 -> 16, ReLU)
-- **Model bicimi:** joblib (scikit-learn Pipeline)
-- **Model dosyalari:** model/trained_model.joblib
-- **Gorev turu:** Ikili siniflandirma / Anomali tespiti
-- **Basarim metrigi:** F1-Score (weighted)
-- **Egitim verisi:** Sentetik cok-sensorlu zaman serisi verisi
-- **Test verisi:** test-seti/ (200 etiketli ornek)
-- **Egitim sureci:** T3-GEM-01 uzerinde src/edge_model.py (max_iter=300)
-- **Hizlandirici:** t3-gem-o1-edgeai ve arm-tidl-j722s kurulu; MLP CPU uzerinde 3.17 ms
-- **Hazir model:** Kullanilmadi
+- **Model biçimi:** `joblib` (`scikit-learn` Pipeline)
+- **Model dosyaları:** `model/trained_model.joblib`
+- **Görev türü:** İkili sınıflandırma / Anomali tespiti (`0: NORMAL`, `1: ANOMALY`)
+- **Başarım metriği:** F1-Score (weighted)
+- **Eğitim verisi:** Sentetik çok-sensörlü zaman serisi verisi
+- **Test verisi:** `test-seti/` (200 etiketli örnek)
+- **Eğitim süreci:** T3-GEM-01 üzerinde `src/edge_model.py` (`max_iter=300`, `random_state=42`)
+- **Hızlandırıcı:** `t3-gem-o1-edgeai` ve `arm-tidl-j722s` kurulu; MLP CPU üzerinde 3.17 ms gecikmeyle çalışmaktadır
+- **Hazır model:** Kullanılmadı (sıfırdan eğitildi)
 
 ## Sonuçlar
 
-| Metrik | Deger |
+| Metrik | Değer |
 |---|---|
 | F1-Score (weighted) | 1.0 |
 | FPS | 315.29 |
 | Gecikme ort / p95 (ms) | 3.17 / 3.36 |
 
-RandomForest (20.43 FPS, 48.94 ms) -> MLP (315.29 FPS, 3.17 ms): 15.4x hizlanma.
+RandomForest (20.43 FPS, 48.94 ms) -> MLP (315.29 FPS, 3.17 ms): 15.4x hızlanma.
 
 ## Demo videosu
 
-Teslim oncesi YouTube baglantisi eklenecektir.
+https://youtu.be/SXwqf_rGNeo
 
 ## Bu yarışmadaki katkı
 
-Proje bu yarisma icin gelistirilmistir.
+Proje bu yarışma için geliştirilmiştir.
 
 ## Kullanılan yapay zekâ araçları
 
-HAL, model optimizasyonu ve dokumantasyon icin Gemini kullanilmistir.
+HAL sürücü entegrasyonu, model optimizasyonu (`RandomForest` -> `MLPClassifier`) ve dokümantasyon için Gemini kullanılmıştır.
 
 ## Takım ve lisans
 
-- **Takim:** gozupeks
-- **Takim Kaptani:** naimov61
-- **Uyeler:** naimov61
-- **Danisman:** yok
+- **Takım:** gozupeks
+- **Takım Kaptanı:** naimov61
+- **Üyeler:** naimov61
+- **Danışman:** yok
 - **Lisans:** [LICENSE](LICENSE)
-- **Ucuncu taraf kutuphaneler:** scikit-learn, numpy, joblib, onnxruntime-tidl
+- **Üçüncü taraf kütüphaneler:** `scikit-learn`, `numpy`, `joblib`, `onnxruntime-tidl`
